@@ -25,7 +25,7 @@ async function fetchAPI(url) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(Gagal mengambil data: ${response.status});
+    throw new Error(`Gagal mengambil data: ${response.status}`);
   }
 
   const result = await response.json();
@@ -43,7 +43,7 @@ async function loadSurahs() {
     '<p class="text-xs text-stone-500">Memuat daftar surah...</p>';
 
   try {
-    state.surahs = await fetchAPI(${API}/surah);
+    state.surahs = await fetchAPI(`${API}/surah`);
     renderSurahList();
     await loadSurah(1);
   } catch (error) {
@@ -94,13 +94,13 @@ function renderSurahList(filterText = "") {
 
     const name = document.createElement("p");
     name.className =
-      font-bold text-xs ${active ? "text-[#183a2d]" : "text-stone-700"};
+      `font-bold text-xs ${active ? "text-[#183a2d]" : "text-stone-700"}`;
     name.textContent = surah.name;
 
     const detail = document.createElement("p");
     detail.className = "text-[10px] text-stone-400 mt-0.5";
     detail.textContent =
-      ${surah.englishName} · ${surah.numberOfAyahs} ayat;
+      `${surah.englishName} · ${surah.numberOfAyahs} ayat`;
 
     info.append(name, detail);
     left.append(number, info);
@@ -129,7 +129,7 @@ async function loadSurah(surahNumber) {
 
   try {
     const editions = await fetchAPI(
-      ${API}/surah/${surahNumber}/editions/quran-uthmani,id.indonesian
+      `${API}/surah/${surahNumber}/editions/quran-uthmani,id.indonesian`
     );
 
     const arabicData = editions[0];
@@ -162,7 +162,7 @@ function updateSurahBanner() {
   $("banner-surah-name").textContent = surah.name;
 
   $("banner-surah-meta").textContent =
-    Surah ${surah.number} · ${surah.numberOfAyahs} ayat · ${surah.revelationType};
+    `Surah ${surah.number} · ${surah.numberOfAyahs} ayat · ${surah.revelationType}`;
 }
 
 // Menampilkan ayat yang dipilih
@@ -175,16 +175,16 @@ function renderAyah() {
   if (!ayah || !translation) return;
 
   $("ayah-main-text").textContent = ayah.text;
-  $("ayah-main-text").style.fontSize = ${state.fontSize}px;
+  $("ayah-main-text").style.fontSize = `${state.fontSize}px`;
 
   $("ayah-sub-text").textContent =
-    Nomor ayat ${state.currentAyah};
+    `Nomor ayat ${state.currentAyah}`;
 
   $("ayah-translation").textContent = translation.text;
 
   $("ayah-badge-num").textContent = state.currentAyah;
   $("ayah-badge-label").textContent =
-    Ayat ${state.currentAyah};
+    `Ayat ${state.currentAyah}`;
 
   // Pilihan nomor ayat
   ayahJumpSelectEl.innerHTML = "";
@@ -237,14 +237,14 @@ ayahJumpSelectEl.addEventListener("change", (event) => {
 $("font-inc").addEventListener("click", () => {
   state.fontSize = Math.min(50, state.fontSize + 2);
   $("font-size-val").textContent = state.fontSize;
-  $("ayah-main-text").style.fontSize = ${state.fontSize}px;
+  $("ayah-main-text").style.fontSize = `${state.fontSize}px`;
 });
 
 // Memperkecil tulisan Arab
 $("font-dec").addEventListener("click", () => {
   state.fontSize = Math.max(20, state.fontSize - 2);
   $("font-size-val").textContent = state.fontSize;
-  $("ayah-main-text").style.fontSize = ${state.fontSize}px;
+  $("ayah-main-text").style.fontSize = `${state.fontSize}px`;
 });
 
 // Pilihan tafsir: belum terhubung ke sumber kitab
