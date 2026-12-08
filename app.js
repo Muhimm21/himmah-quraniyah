@@ -385,13 +385,15 @@ result.data.words.forEach(word => {
 
   lines[lineNumber].push(text);
 });
-container.innerHTML = Object.keys(lines)
-  .sort((a, b) => Number(a) - Number(b))
-  .map(line => `
+container.innerHTML = Array.from({ length: 15 }, (_, index) => {
+  const lineNumber = index + 1;
+
+  return `
     <div class="mushaf-line">
-      <span dir="rtl">${lines[line].join(" ")}</span>
+      <span dir="rtl">${(lines[lineNumber] || []).join(" ")}</span>
     </div>
-  `).join("");
+  `;
+}).join("");
 
   } catch (error) {
     container.innerHTML = `
