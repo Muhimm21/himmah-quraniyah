@@ -366,29 +366,30 @@ async function loadMushafPage(page = 1) {
 
     $("mushaf-page-input").value = page;
 
-    const lines = {};
+const lines = {};
 
 result.data.words.forEach(word => {
-  if (!lines[word.line_number]) {
-    lines[word.line_number] = [];
+  const lineNumber = word.line_number;
+
+  if (!lines[lineNumber]) {
+    lines[lineNumber] = [];
   }
 
   let text = word.text_uthmani_tajweed
     .replace(/<rule class=([a-zA-Z0-9_-]+)>/g, '<span class="$1">')
     .replace(/<\/rule>/g, '</span>');
 
- if (word.char_type_name === "end") {
-  text = `<span class="ayah-number">${word.text_uthmani}</span>`;
-}
+  if (word.char_type_name === "end") {
+    text = `<span class="ayah-number">${word.text_uthmani}</span>`;
+  }
 
-  lines[word.line_number].push(text);
+  lines[lineNumber].push(text);
 });
-    
 container.innerHTML = Object.keys(lines)
   .sort((a, b) => Number(a) - Number(b))
   .map(line => `
     <div class="mushaf-line">
-      ${lines[line].join(" ")}
+      <span dir="rtl">${lines[line].join(" ")}</span>
     </div>
   `).join("");
 
