@@ -432,6 +432,7 @@ $("mushaf-go").addEventListener("click", () => {
 $("mode-mushaf").addEventListener("click", () => {
   $("mushaf-mode").classList.remove("hidden");
   $("tafsir-card").classList.add("hidden");
+  $("ayat-mode-content").classList.add("hidden");
 
   $("mode-mushaf").classList.add(
     "bg-[#183a2d]", "text-white"
@@ -447,6 +448,7 @@ $("mode-mushaf").addEventListener("click", () => {
 $("mode-ayat").addEventListener("click", () => {
   $("mushaf-mode").classList.add("hidden");
   $("tafsir-card").classList.remove("hidden");
+  $("ayat-mode-content").classList.remove("hidden");
 
   $("mode-ayat").classList.add(
     "bg-[#183a2d]", "text-white"
