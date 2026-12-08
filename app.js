@@ -185,7 +185,7 @@ async function loadSurah(surahNumber) {
   state.currentAyah = 1;
 
   $("ayah-main-text").textContent = "Memuat ayat...";
-  $("ayah-translation").textContent = "Memuat terjemahan...";
+$("ayah-sub-text").textContent = "Memuat terjemahan...";
 
   try {
     const editions = await fetchAPI(
@@ -203,9 +203,9 @@ async function loadSurah(surahNumber) {
     renderAyah();
   } catch (error) {
     $("ayah-main-text").textContent =
-      "Gagal memuat ayat. Silakan coba kembali.";
-    $("ayah-translation").textContent =
-      "Terjemahan belum dapat dimuat.";
+  "Gagal memuat ayat. Silakan coba kembali.";
+$("ayah-sub-text").textContent =
+  "Terjemahan belum dapat dimuat.";
 
     console.error(error);
   }
@@ -238,8 +238,6 @@ function renderAyah() {
   $("ayah-main-text").style.fontSize = `${state.fontSize}px`;
 
   $("ayah-sub-text").textContent = translation.text;
-
-  $("ayah-translation").textContent = translation.text;
 
   $("ayah-badge-num").textContent = state.currentAyah;
   $("ayah-badge-label").textContent =
@@ -438,7 +436,6 @@ $("mushaf-go").addEventListener("click", () => {
 // Mengganti mode membaca
 $("mode-mushaf").addEventListener("click", () => {
   $("mushaf-mode").classList.remove("hidden");
-  $("tafsir-card").classList.add("hidden");
   $("ayat-mode-content").classList.add("hidden");
 
   $("mode-mushaf").classList.add(
@@ -454,7 +451,6 @@ $("mode-mushaf").addEventListener("click", () => {
 
 $("mode-ayat").addEventListener("click", () => {
   $("mushaf-mode").classList.add("hidden");
-  $("tafsir-card").classList.remove("hidden");
   $("ayat-mode-content").classList.remove("hidden");
 
   $("mode-ayat").classList.add(
