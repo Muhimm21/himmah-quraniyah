@@ -387,8 +387,7 @@ result.data.words.forEach(word => {
 container.innerHTML = Object.keys(lines)
   .sort((a, b) => Number(a) - Number(b))
   .map(line => `
-    <div class="text-right mb-5 leading-loose"
-      style="font-family: 'Amiri', serif; font-size: 28px; line-height: 2.2;">
+    <div class="mushaf-line">
       ${lines[line].join(" ")}
     </div>
   `).join("");
