@@ -364,6 +364,15 @@ async function loadMushafPage(page = 1) {
     $("mushaf-page-input").value = page;
 
 const lines = {};
+    const tajweedClasses = [...new Set(
+  result.data.words.flatMap(word =>
+    [...word.text_uthmani_tajweed.matchAll(
+      /<rule class=([a-zA-Z0-9_-]+)>/g
+    )].map(match => match[1])
+  )
+)];
+
+console.log("Kelas Tajwid API:", tajweedClasses);
 
 result.data.words.forEach(word => {
   const lineNumber = word.line_number;
