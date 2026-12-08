@@ -237,8 +237,7 @@ function renderAyah() {
   $("ayah-main-text").textContent = ayah.text;
   $("ayah-main-text").style.fontSize = `${state.fontSize}px`;
 
-  $("ayah-sub-text").textContent =
-    `Nomor ayat ${state.currentAyah}`;
+  $("ayah-sub-text").textContent = translation.text;
 
   $("ayah-translation").textContent = translation.text;
 
