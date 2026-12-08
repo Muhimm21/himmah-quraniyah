@@ -70,3 +70,81 @@ body {
   border-bottom: 1px solid rgba(201, 185, 139, 0.15);
 }
 
+/* FONT ARAB MUSHAF */
+
+#mushaf-content {
+  font-family: "Amiri Quran", "Amiri", serif;
+}
+
+#mushaf-content > div {
+  font-size: 30px !important;
+  line-height: 2.4 !important;
+  text-align: center !important;
+}
+
+/* ORNAMEN MUSHAF HAQU */
+
+#mushaf-content {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 65px 35px;
+  border: 5px double #b89b55;
+  border-radius: 14px;
+  outline: 1px solid #d8c797;
+  outline-offset: 5px;
+  background: #fffdf5;
+  text-align: center;
+}
+
+/* Ornamen bagian atas */
+#mushaf-content::before {
+  content: "۞  ❁  ۞";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  color: #b89b55;
+  font-size: 25px;
+  text-align: center;
+}
+
+/* Ornamen bagian bawah */
+#mushaf-content::after {
+  content: "۞  ❁  ۞";
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  color: #b89b55;
+  font-size: 25px;
+  text-align: center;
+}
+
+/* Perataan baris ayat */
+#mushaf-content > div {
+  width: 100%;
+  text-align: justify;
+  text-align-last: center;
+  direction: rtl;
+  line-height: 2.5 !important;
+  margin-bottom: 10px;
+}
+
+/* ORNAMEN SUDUT MUSHAF */
+
+#mushaf-content {
+  background-image:
+    radial-gradient(circle at top left, #d8bd78 3px, transparent 4px),
+    radial-gradient(circle at top right, #d8bd78 3px, transparent 4px),
+    radial-gradient(circle at bottom left, #d8bd78 3px, transparent 4px),
+    radial-gradient(circle at bottom right, #d8bd78 3px, transparent 4px);
+  background-size: 35px 35px;
+  background-repeat: no-repeat;
+}
+
+/* Garis pemisah dekoratif */
+#mushaf-content > div {
+  border-bottom: 1px dotted #d8c797;
+}
