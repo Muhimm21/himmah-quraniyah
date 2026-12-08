@@ -329,5 +329,76 @@ $("riwayah-select").addEventListener("change", (event) => {
   );
 });
 
+// ==========================================
+// HAQU - MODE BACA MUSHAF
+// ==========================================
+
+let mushafCurrentPage = 1;
+
+async function loadMushafPage(page = 1) {
+  const container = $("mushaf-content");
+
+  container.innerHTML = `
+    <p class="text-stone-400">Memuat halaman mushaf...</p>
+  `;
+
+  try {
+    const response = await fetch(
+      `https://ummahapi.com/api/quran/page/${page}`
+    );
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error("Data mushaf gagal dimuat.");
+    }
+
+    console.log("Data Mushaf:", result.data);
+
+    mushafCurrentPage = page;
+
+    $("mushaf-page-number").textContent =
+      `Halaman ${page} / 604`;
+
+    $("mushaf-page-input").value = page;
+
+    container.innerHTML = `
+      <p class="text-center text-stone-500">
+        Data halaman ${page} berhasil diterima.
+      </p>
+    `;
+
+  } catch (error) {
+    container.innerHTML = `
+      <p class="text-red-600">
+        Gagal memuat mushaf. Silakan coba lagi.
+      </p>
+    `;
+
+    console.error(error);
+  }
+}
+
+// Navigasi halaman mushaf
+$("mushaf-prev").addEventListener("click", () => {
+  if (mushafCurrentPage > 1) {
+    loadMushafPage(mushafCurrentPage - 1);
+  }
+});
+
+$("mushaf-next").addEventListener("click", () => {
+  if (mushafCurrentPage < 604) {
+    loadMushafPage(mushafCurrentPage + 1);
+  }
+});
+
+// Membuka halaman tertentu
+$("mushaf-go").addEventListener("click", () => {
+  const page = Number($("mushaf-page-input").value);
+
+  if (page >= 1 && page <= 604) {
+    loadMushafPage(page);
+  }
+});
 // Jalankan aplikasi
 loadSurahs();
