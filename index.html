@@ -107,9 +107,62 @@
             <span id="font-size-val" class="px-2.5 text-xs font-semibold text-[#183a2d]">28</span>
             <button id="font-inc" class="px-2.5 py-1 text-sm font-bold text-stone-600 hover:bg-[#e7e2d6] transition">+</button>
           </div>
+          
+        <!-- Mode Membaca -->
+        <div class="flex items-center gap-1 bg-[#f4f1ea] border border-[#e2ddd0] rounded-xl p-1">
+          <button id="mode-ayat"
+            class="px-3 py-2 rounded-lg bg-[#183a2d] text-white text-xs font-semibold">
+            Ayat per Ayat
+          </button>
+          <button id="mode-mushaf"
+            class="px-3 py-2 rounded-lg text-[#183a2d] text-xs font-semibold">
+            Mode Baca
+          </button>
+        </div>
         </div>
       </div>
 
+      <!-- Panel Mode Mushaf -->
+<div id="mushaf-mode" class="hidden mt-5">
+
+  <div class="bg-[#fbfaf7] border border-[#e5e0d5] rounded-2xl p-4">
+
+    <div class="flex items-center justify-between gap-3">
+      <button id="mushaf-prev"
+        class="px-3 py-2 rounded-lg bg-[#183a2d] text-white">
+        ←
+      </button>
+
+      <p id="mushaf-page-number"
+        class="font-bold text-[#183a2d]">
+        Halaman 1 / 604
+      </p>
+
+      <button id="mushaf-next"
+        class="px-3 py-2 rounded-lg bg-[#183a2d] text-white">
+        →
+      </button>
+    </div>
+
+    <div class="flex justify-center gap-2 my-4">
+      <input id="mushaf-page-input"
+        type="number" min="1" max="604" value="1"
+        class="w-20 text-center border rounded-lg p-2">
+
+      <button id="mushaf-go"
+        class="px-3 py-2 rounded-lg bg-[#183a2d] text-white">
+        Buka
+      </button>
+    </div>
+
+    <div id="mushaf-content"
+      dir="rtl"
+      class="bg-[#fffefa] border rounded-xl p-5 min-h-96 text-center">
+      Memuat mushaf...
+    </div>
+
+  </div>
+</div>
       <!-- Surah Green Header Banner -->
       <div class="bg-gradient-to-b from-[#1d4636] to-[#163629] text-white rounded-2xl p-6 text-center shadow-sm relative overflow-hidden border border-[#285a46]">
         <span class="absolute right-5 top-1/2 -translate-y-1/2 text-emerald-400/30 text-lg">✦</span>
