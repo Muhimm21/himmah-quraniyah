@@ -165,20 +165,31 @@
 </div>
       <div id="ayat-mode-content">
       <!-- Surah Green Header Banner -->
-      <div class="bg-gradient-to-b from-[#1d4636] to-[#163629] text-white rounded-2xl p-6 text-center shadow-sm relative overflow-hidden border border-[#285a46]">
-        <span class="absolute right-5 top-1/2 -translate-y-1/2 text-emerald-400/30 text-lg">✦</span>
-        <span class="absolute left-5 top-1/2 -translate-y-1/2 text-emerald-400/30 text-lg">✦</span>
-        <p class="font-quran text-base text-[#e0c895] mb-1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-        <h2 id="banner-surah-name" class="font-quran text-3xl font-bold tracking-wide my-1">سورة الفاتحة</h2>
-        <p id="banner-surah-meta" class="text-[11px] text-emerald-200/80">السورة 1 · 7 آيات · عرض تجريبي</p>
-      </div>
+      <!-- Surah Green Header Banner -->
+<div class="relative overflow-hidden rounded-2xl border border-[#285a46] bg-gradient-to-br from-[#1d4636] via-[#183a2d] to-[#10291f] px-5 py-7 text-center text-white shadow-md">
 
-      <!-- Notice Banner -->
-      <div class="bg-[#f8f5ec] border border-[#e6dec8] rounded-xl px-4 py-2.5 flex items-center gap-2.5 text-[11px] text-stone-600">
-        <span class="w-4 h-4 rounded-full border border-amber-600/50 text-amber-700 flex items-center justify-center text-[10px] shrink-0">!</span>
-        <p>المحتوى أدناه عنصر نائب، وليس نصّ آية أو ترجمة أو تفسيرًا. يلزم ربط مصادر معتمدة ومرخّصة قبل نشر النصوص.</p>
-      </div>
+  <span class="absolute right-6 top-1/2 -translate-y-1/2 text-emerald-300/20 text-3xl">۞</span>
+  <span class="absolute left-6 top-1/2 -translate-y-1/2 text-emerald-300/20 text-3xl">۞</span>
 
+  <div class="relative z-10">
+    <p class="font-quran text-lg text-[#e0c895] mb-3">
+      بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+    </p>
+
+    <h2 id="banner-surah-name"
+      class="font-quran text-3xl md:text-4xl font-bold text-white leading-relaxed">
+      سورة الفاتحة
+    </h2>
+
+    <div class="w-16 h-px bg-[#c5a66a] mx-auto my-3"></div>
+
+    <p id="banner-surah-meta"
+      class="text-xs text-emerald-100/80 tracking-wide">
+      السورة 1 · 7 آيات
+    </p>
+  </div>
+</div>
+        
       <!-- Main Ayah Reading Card -->
       <div class="bg-[#fbfaf7] rounded-2xl p-6 shadow-sm border border-[#e5e0d5] space-y-6">
         <!-- Card Top Meta -->
@@ -202,16 +213,20 @@
           </p>
         </div>
 
-        <!-- Translation Box -->
-        <div class="bg-[#f7f5ef] border border-[#e8e3d7] rounded-xl p-4">
-          <div class="flex items-center gap-1.5 text-xs font-bold text-[#183a2d] mb-1.5">
-            <span>文A</span>
-            <span>الترجمة</span>
-          </div>
-        <p id="ayah-translation" class="text-xs text-stone-500 leading-relaxed">
-  Memuat terjemahan...
-</p>
-        </div>
+<div class="bg-[#f7f5ef] border border-[#e8e3d7] rounded-xl p-4">
+  <div class="flex items-center gap-1.5 text-xs font-bold text-[#183a2d] mb-2">
+    <span>📚</span>
+    <span>التفسير (Tafsir)</span>
+  </div>
+
+  <h4 id="tafsir-book-title" class="font-bold text-xs text-[#183a2d] mb-2">
+    تفسير ابن كثير
+  </h4>
+
+  <p id="tafsir-text" class="text-xs text-stone-600 leading-relaxed" dir="rtl" lang="ar">
+    جاري تحميل التفسير...
+  </p>
+</div>
 
         <!-- Bottom Ayah Navigation -->
         <div class="flex items-center justify-between pt-2 border-t border-[#ece7dc]">
@@ -234,39 +249,9 @@
       </div>
     </section>
 
-    <!-- Left Sidebar: التفسير ودليل التجويد (3 Columns) -->
+    <!-- Left Sidebar: ادليل التجويد (3 Columns) -->
     <aside class="lg:col-span-3 space-y-4">
       
-      <!-- Tafsir Card -->
-<div id="tafsir-card" class="bg-[#fbfaf7] rounded-2xl p-4 shadow-sm border border-[#e5e0d5] space-y-3">
-        <div class="flex items-center gap-2 text-[#183a2d]">
-          <span class="text-sm">📚</span>
-          <h3 class="font-bold text-sm">التفسير والمعاني</h3>
-        </div>
-
-        <div>
-          <label class="block text-[11px] text-stone-400 mb-1">اختر كتاب التفسير</label>
-          <select id="tafsir-select" class="w-full rounded-lg border border-[#e5e0d5] p-2 text-xs">
-            <option value="ar-tafsir-ibn-kathir">تفسير ابن كثير</option>
-            <option value="ar-tafsir-al-tabari">تفسير الطبري</option>
-            <option value="ar-tafseer-al-qurtubi">تفسير القرطبي</option>
-            <option value="ar-tafsir-al-baghawi">تفسير البغوي</option>
-            <option value="ar-tafseer-al-saddi">تفسير السعدي</option>
-            <option value="ar-tafsir-al-jalalayn">تفسير الجلالين</option>
-          </select>
-          
-          </select>
-        </div>
-
-        <div class="bg-white border border-[#ece7dc] rounded-xl p-4 space-y-2">
-          <h4 id="tafsir-book-title" class="font-bold text-xs text-[#183a2d]">تفسير ابن كثير</h4>
-<p id="tafsir-text" class="text-[11px] text-stone-500 leading-relaxed" dir="rtl" lang="ar">
-  جاري تحميل التفسير...
-</p>
-            موضع نصّ التفسير للآية المختارة. لم يُضَف أي اقتباس من الكتاب بعد؛ يُرجى ربط طبعة محقّقة ومصرّح باستخدامها.
-          </p>
-        </div>
-      </div>
 
       <!-- Tajweed Legend Card -->
       <div class="bg-[#fbfaf7] rounded-2xl p-4 shadow-sm border border-[#e5e0d5] space-y-3">
